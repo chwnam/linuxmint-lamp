@@ -29,9 +29,10 @@ PHPVER="8.4"
 sudo apt install php$PHPVER php$PHPVER-{bz2,cli,common,curl,gd,http,imagick,intl,mbstring,mcrypt,mysql,raphf,xdebug,xml,yaml,zip} -y
 
 # php.ini
-sudo sed -i 's/display_errors = Off/display_errors = On/g' /etc/php/$PHPVER/fpm/php.ini
-sudo sed -i 's/post_max_size = 8M/post_max_size = 512M/g' /etc/php/$PHPVER/fpm/php.ini
-sudo sed -i 's/upload_max_filesize = 2M/upload_max_filesize = 512M/g' /etc/php/$PHPVER/fpm/php.ini
+sudo sed -i 's/display_errors = Off/display_errors = On/g' /etc/php/$PHPVER/apache2/php.ini
+sudo sed -i 's/post_max_size = 8M/post_max_size = 512M/g' /etc/php/$PHPVER/apache2/php.ini
+sudo sed -i 's/upload_max_filesize = 2M/upload_max_filesize = 512M/g' /etc/php/$PHPVER/apache2/php.ini
+sudo sed -i 's/;pcre.jit=1/pcre.jit=1/g' /etc/php/$PHPVER/apache2/php.ini
 
 # xdebug
 cat "/etc/php/$PHPVER/fpm/conf.d/20-xdebug.ini"

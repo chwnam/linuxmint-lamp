@@ -21,3 +21,13 @@ if [ ! -f /home/changwoo/develop/apache2/conf.d/servername.conf ]; then
     echo 'servername localhost' | sudo tee /home/changwoo/develop/apache2/conf.d/servername.conf
 fi
 
+# Systemd ProtectHome=no setup.
+if [ ! -d /etc/systemd/system/apache2.service.d ]; then
+    sudo mkdir /etc/systemd/system/apache2.service.d
+fi
+if [ ! -f /etc/systemd/system/apache2.service.d/no-protect-home.conf ]; then
+    echo "[Service]
+ProtectHome=no
+ReadWritePaths=/home/changwoo/develop" | sudo tee /etc/systemd/system/apache2.service.d/no-protect-home.conf
+fi
+
