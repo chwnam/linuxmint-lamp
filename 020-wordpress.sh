@@ -22,7 +22,7 @@ chmod +x ~/bin/wp
 # Add WP-CLI bash completion
 curl -O https://github.com/wp-cli/wp-cli/raw/main/utils/wp-completion.bash
 mv wp-completion.bash ~/bin
-printf "# WP-CLI BASH completion.\nsource ~/bin/wp-completion.bash\n" | tee ~/.bash_profile
+printf "# WP-CLI BASH completion.\nsource ~/bin/wp-completion.bash\n" | tee -a ~/.bash_profile
 
 # Install subversion
 sudo apt install -y subversion
