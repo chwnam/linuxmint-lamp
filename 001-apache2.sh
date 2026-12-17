@@ -7,7 +7,7 @@ sudo sed -i 's/Listen 443/Listen 8443/g' /etc/apache2/ports.conf
 sudo sed -i 's/APACHE_RUN_USER=www-data/APACHE_RUN_USER=changwoo/g' /etc/apache2/envvars
 sudo sed -i 's/APACHE_RUN_GROUP=www-data/APACHE_RUN_GROUP=changwoo/g' /etc/apache2/envvars
 
-sudo a2enmod http2 rewrite ssl
+sudo a2enmod rewrite ssl
 
 # Extra configuration
 if [ ! -f /etc/apache2/conf-available/develop.conf ]; then
