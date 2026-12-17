@@ -26,8 +26,6 @@ if [ ! -d /etc/systemd/system/apache2.service.d ]; then
     sudo mkdir /etc/systemd/system/apache2.service.d
 fi
 if [ ! -f /etc/systemd/system/apache2.service.d/no-protect-home.conf ]; then
-    echo "[Service]
-ProtectHome=no
-ReadWritePaths=/home/changwoo/develop" | sudo tee /etc/systemd/system/apache2.service.d/no-protect-home.conf
+    printf "[Service]\nReadWritePaths=/home/changwoo/develop\n" | sudo tee /etc/systemd/system/apache2.service.d/no-protect-home.conf
 fi
 
